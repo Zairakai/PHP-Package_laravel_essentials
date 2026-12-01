@@ -4,10 +4,15 @@ declare(strict_types=1);
 
 if (! function_exists('generate_random_string')) {
     /**
-     * Generate random string with specific character types.
+     * Generates a random string, from a set of characters chosen by `$type`: `ALPHA` (uppercase letters), `ALPHA_LOWER`
+     * (lowercase letters), `NUMERIC` (digits) or `ALPHANUMERIC`. Any other value of `$type` gives the `ALPHANUMERIC` set,
+     * which is the letters of both cases and the digits, without the lowercase `l`. Unlike `Str::random()`, the set can be
+     * limited. It draws with `random_int()`.
      *
-     * Unlike Str::random() which generates mixed alphanumeric,
-     * this allows: ALPHA (uppercase), ALPHA_LOWER, NUMERIC, or ALPHANUMERIC.
+     * @param int    $length The number of characters.
+     * @param string $type   The set of characters.
+     *
+     * @return string The random string.
      */
     function generate_random_string(int $length = 25, string $type = 'ALPHANUMERIC'): string
     {

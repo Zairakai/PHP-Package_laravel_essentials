@@ -2,6 +2,7 @@
 
 > This project follows the [Zairakai Global Contributing Guide][handbook-contributing].  
 > Please read it before contributing. The sections below document project-specific workflow.
+> Questions and bugs: [open an issue][issues].
 
 ---
 
@@ -23,10 +24,10 @@
 
 | Type | Guidelines |
 | :--- | :--- |
-| **🐛 Bug Reports** | Open an [issue][issues] with minimal reproduction steps, expected vs actual behavior, and environment details. |
-| **✨ Feature Requests** | Describe the use case and problem solved in an [issue][issues]. Helpers must not duplicate Laravel core. Macros must not duplicate the `Str` class. |
-| **🔧 Helpers** | For `src/helpers/`. Wrap in `if (! function_exists())`. Follow existing category files (array, boolean, filesystem, format, math, string, validation). |
-| **🧩 Str Macros** | For `src/Macros/StrMacros.php`. Register both `Str::` and `Stringable::` versions. Use underlying helper functions. |
+| **Bug Reports** | Open an [issue][issues] with minimal reproduction steps, expected vs actual behavior, and environment details. |
+| **Feature Requests** | Describe the use case and problem solved in an [issue][issues]. Helpers must not duplicate Laravel core. Macros must not duplicate the `Str` class. |
+| **Helpers** | For `src/helpers/`. Wrap in `if (! function_exists())`. Follow existing category files (array, boolean, filesystem, format, math, string, validation). |
+| **Str Macros** | For `src/Macros/StrMacros.php`. Register both `Str::` and `Stringable::` versions. Use underlying helper functions. |
 
 ---
 
@@ -38,16 +39,23 @@
 | `make phpstan` | PHPStan | PHP static analysis (Level Max). |
 | `make pint` | Pint | Check code style. |
 | `make pint-fix` | Pint | Fix code style automatically. |
-| `make quality-fix` | All | Apply every automatic fix (Markdown, Rector, layout, Pint). |
-| `make test` | PHPUnit | Run unit tests. |
-| `make test-ci` | PHPUnit | Run the tests with the coverage and the junit report (`build/logs/`). |
-| `make bats` | Bats | Run the structure tests of the repository. |
-| `make ci` | All | The whole gate: quality, tests and Bats. |
+| `make test` | PHPUnit | Run unit tests with coverage. |
 | `make markdownlint` | Markdownlint | Validate Markdown documentation. |
-| `make config-check` | laravel-dev-tools | Check that every configuration file is where its tool reads it. |
-| `make setup-check` | laravel-dev-tools | Tell which published files are late on the package (`make setup-update` publishes them again). |
 
-The configuration of each tool is in `config/dev-tools/`: edit it there, never at the root.
+---
+
+## Documentation site
+
+The site has the guides and the reference of the classes, read from the source: write the documentation where the class or the method is written, and it cannot drift from the code.
+
+| Where | What |
+| :--- | :--- |
+| `docs/data/guides/*.md` | The guides, written by hand, with their own front matter. |
+| The rest of `docs/` | The template of the site, published by `laravel-dev-tools` (`bash vendor/zairakai/laravel-dev-tools/scripts/setup-package.sh --publish=docs`): do not edit it here. |
+
+- Try the site, in the PHP image: `composer install`, then `cd docs && npm install && npm run build`, and serve `docs/dist`.
+- The job `pages` of the pipeline builds the site of every released version from its own tag, and of `main` as `next`. Only the latest version is indexed.
+- The pages and the assets are generated and not committed.
 
 ---
 

@@ -16,7 +16,12 @@ declare(strict_types=1);
 
 if (! function_exists('is_valid_email')) {
     /**
-     * Check if string is a valid email address.
+     * Whether the string is a valid email address, by `filter_var()` with `FILTER_VALIDATE_EMAIL`. It does not check that
+     * the domain exists.
+     *
+     * @param string $value The string to test.
+     *
+     * @return bool `true` when the address is valid.
      */
     function is_valid_email(string $value): bool
     {
@@ -26,7 +31,11 @@ if (! function_exists('is_valid_email')) {
 
 if (! function_exists('is_valid_ip')) {
     /**
-     * Check if string is a valid IP address (IPv4 or IPv6).
+     * Whether the string is a valid IP address, IPv4 or IPv6, by `filter_var()` with `FILTER_VALIDATE_IP`.
+     *
+     * @param string $value The string to test.
+     *
+     * @return bool `true` when the address is valid.
      */
     function is_valid_ip(string $value): bool
     {
@@ -36,7 +45,11 @@ if (! function_exists('is_valid_ip')) {
 
 if (! function_exists('is_valid_mac')) {
     /**
-     * Check if string is a valid MAC address.
+     * Whether the string is a valid MAC address, by `filter_var()` with `FILTER_VALIDATE_MAC`.
+     *
+     * @param string $value The string to test.
+     *
+     * @return bool `true` when the address is valid.
      */
     function is_valid_mac(string $value): bool
     {
@@ -46,7 +59,12 @@ if (! function_exists('is_valid_mac')) {
 
 if (! function_exists('is_valid_base64')) {
     /**
-     * Check if string is valid base64 encoded.
+     * Whether the string is base64 as it is written by `base64_encode()`: it is decoded in strict mode and encoded again,
+     * and the result must be the string itself. An empty string is not valid.
+     *
+     * @param string $value The string to test.
+     *
+     * @return bool `true` when the string is valid base64.
      */
     function is_valid_base64(string $value): bool
     {

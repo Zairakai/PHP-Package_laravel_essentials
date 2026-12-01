@@ -4,7 +4,11 @@ declare(strict_types=1);
 
 if (! function_exists('is_true')) {
     /**
-     * Check if value is strictly true (not just truthy).
+     * Whether the value is strictly `true`: `1`, `'1'` and `'true'` are not.
+     *
+     * @param mixed $value The value to test.
+     *
+     * @return bool `true` only when the value is the boolean `true`.
      */
     function is_true(mixed $value): bool
     {
@@ -14,7 +18,11 @@ if (! function_exists('is_true')) {
 
 if (! function_exists('is_false')) {
     /**
-     * Check if value is strictly false (not just falsy).
+     * Whether the value is strictly `false`: `0`, `''`, `null` and `[]` are not.
+     *
+     * @param mixed $value The value to test.
+     *
+     * @return bool `true` only when the value is the boolean `false`.
      */
     function is_false(mixed $value): bool
     {
