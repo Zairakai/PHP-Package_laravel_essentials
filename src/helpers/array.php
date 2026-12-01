@@ -4,11 +4,15 @@ declare(strict_types=1);
 
 if (! function_exists('recursive_array_replace')) {
     /**
-     * Recursively replace occurrences in array values or keys.
+     * Replaces `$find` by `$replace` in a string, or in the string values of an array and of the arrays inside it. With
+     * `$inKeys`, it replaces in the string keys and leaves the values as they are.
      *
-     * @param array<array-key, mixed>|string $data
+     * @param string                         $find    What to look for.
+     * @param string                         $replace What to put instead.
+     * @param array<array-key, mixed>|string $data    The string, or the array to go through.
+     * @param bool                           $inKeys  `true` to replace in the keys instead of the values.
      *
-     * @return array<array-key, mixed>|string
+     * @return array<array-key, mixed>|string The string or the array, with the replacements.
      */
     function recursive_array_replace(
         string $find,

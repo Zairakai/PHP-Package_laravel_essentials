@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-essentials/-/raw/main/assets/icon.png" alt="Laravel Essentials" width="160">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-essentials/-/raw/main/assets/banner.png" alt="Laravel Essentials: helper functions and string macros for Laravel" width="720">
 </p>
 
 # Laravel Essentials
@@ -21,8 +21,6 @@
 
 Essential Laravel helpers and Str macros with zero duplication and practical defaults.
 
-**Documentation: [laravel-essentials-cfbccf.gitlab.io][docs]** (this guide, and the reference of every function, read from the source).
-
 ## Features
 
 - **Boolean helpers**: `is_true()`, `is_false()`
@@ -36,9 +34,9 @@ Essential Laravel helpers and Str macros with zero duplication and practical def
 - **Stringable macros**: `Str::of(...)->isEmail()` and equivalents
 - **Auto-loaded**: helpers and macros are registered by the service provider
 
-## Requirements
+## Documentation
 
-PHP 8.4 or higher and Laravel 12 or 13.
+The [documentation site][docs] has the guides (the requirements, the installation and examples of every helper and macro) and the reference of every function and class, read from the source.
 
 ## Install
 
@@ -47,44 +45,6 @@ composer require zairakai/laravel-essentials
 ```
 
 No additional configuration is needed: the helpers are available globally after the install.
-
-## Usage
-
-<details>
-<summary>Examples of every helper and macro</summary>
-
-```php
-// Boolean helpers
-is_true($value);                     // strict === true
-is_false($value);                    // strict === false
-
-// Math helpers
-is_even(2);                          // true
-is_odd(3);                           // true
-
-// Number formatting
-number_format_locale(1234.56, 2);   // '1 234,56'
-
-// String helper
-generate_random_string(10, 'ALPHA'); // e.g. 'QWERTYUIOP'
-
-// Validation helpers
-is_valid_email('alice@example.com'); // true
-is_valid_ip('192.168.1.1');          // true
-is_valid_mac('00:1A:2B:3C:4D:5E');   // true
-is_valid_base64('dGVzdA==');         // true
-
-// Array helper
-recursive_array_replace('foo', 'bar', ['key' => 'foo value']); // ['key' => 'bar value']
-
-// Str macros
-Str::isEmail('alice@example.com');   // true
-Str::isIp('192.168.1.1');            // true
-Str::isMac('00:1A:2B:3C:4D:5E');     // true
-Str::isBase64('dGVzdA==');           // true
-```
-
-</details>
 
 ## Development
 
@@ -112,7 +72,7 @@ The configuration of each tool is in `config/dev-tools/`, one file per setting (
 [![Security Policy][security-badge]][security]
 [![Issues][issues-badge]][issues]
 
-**Made with ❤️ by [Zairakai][ecosystem]**
+**Made by [Zairakai][ecosystem]**
 
 <!-- Reference Links -->
 [pipeline-main-badge]: https://gitlab.com/zairakai/php-packages/laravel-essentials/badges/main/pipeline.svg?ignore_skipped=true&key_text=Main
