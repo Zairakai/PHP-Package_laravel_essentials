@@ -4,7 +4,15 @@ declare(strict_types=1);
 
 if (! function_exists('number_format_locale')) {
     /**
-     * Format number with locale-aware separators (French by default).
+     * Formats a number with the separators that are given: the French ones by default (a comma for the decimals and a space
+     * for the thousands).
+     *
+     * @param float|int $number             The number to format.
+     * @param int       $decimals           The number of decimals.
+     * @param string    $decimalSeparator   The separator of the decimals.
+     * @param string    $thousandsSeparator The separator of the thousands.
+     *
+     * @return string The formatted number.
      */
     function number_format_locale(
         float|int $number,

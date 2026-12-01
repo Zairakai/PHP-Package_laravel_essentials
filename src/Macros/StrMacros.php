@@ -12,6 +12,9 @@ use Illuminate\Support\Stringable;
  */
 final class StrMacros
 {
+    /**
+     * Adds the macros `isEmail`, `isIp`, `isMac` and `isBase64` to `Illuminate\Support\Str` and to `Illuminate\Support\Stringable`.
+     */
     public static function register(): void
     {
         self::registerStrMacros();
