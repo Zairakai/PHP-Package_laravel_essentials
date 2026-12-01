@@ -50,18 +50,6 @@ final class RepositoryStructureTest extends TestCase
         self::assertStringContainsString('ForbiddenDefineFunctions::class', $insights);
     }
 
-    // README, CONTRIBUTING and assets
-    // ================
-
-    #[Test]
-    public function it_folds_the_examples_of_the_readme_in_details(): void
-    {
-        $readme = (string) file_get_contents($this->root('README.md'));
-
-        self::assertStringContainsString('<details>', $readme);
-        self::assertStringContainsString('<summary>', $readme);
-    }
-
     #[Test]
     public function it_has_no_file_at_the_root_for_rector_and_php_insights(): void
     {
@@ -275,6 +263,20 @@ final class RepositoryStructureTest extends TestCase
         }
     }
 
+    // README, CONTRIBUTING and assets
+    // ================
+
+    #[Test]
+    public function it_keeps_the_examples_in_the_usage_guide_and_not_in_the_readme(): void
+    {
+        $readme = (string) file_get_contents($this->root('README.md'));
+        $guide  = (string) file_get_contents($this->root('docs/data/guides/usage.md'));
+
+        self::assertStringNotContainsString('```php', $readme);
+        self::assertStringContainsString('is_valid_email(', $guide);
+        self::assertStringContainsString('Str::isEmail(', $guide);
+    }
+
     #[Test]
     public function it_keeps_the_published_configuration_out_of_the_gitignore(): void
     {
@@ -350,12 +352,11 @@ final class RepositoryStructureTest extends TestCase
     }
 
     #[Test]
-    public function it_shows_the_icon_in_the_readme_and_not_the_banner(): void
+    public function it_shows_the_banner_in_the_readme(): void
     {
         $readme = (string) file_get_contents($this->root('README.md'));
 
-        self::assertStringContainsString('assets/icon.png', $readme);
-        self::assertStringNotContainsString('banner', $readme);
+        self::assertStringContainsString('assets/banner.png', $readme);
     }
 
     #[Test]
