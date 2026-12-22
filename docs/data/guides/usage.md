@@ -17,7 +17,7 @@ is_even(2);                          // true
 is_odd(3);                           // true
 
 // Number formatting
-number_format_locale(1234.56, 2);   // '1 234,56'
+number_format_locale(1234.56, 2);   // '1 234,56' (the space is a no-break one, U+00A0)
 
 // String helper
 generate_random_string(10, 'ALPHA'); // e.g. 'QWERTYUIOP'

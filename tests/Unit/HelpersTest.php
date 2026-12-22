@@ -72,8 +72,8 @@ final class HelpersTest extends TestCase
     #[Test]
     public function it_formats_numbers_with_locale_separators(): void
     {
-        self::assertEquals('1 234', number_format_locale(1234));
-        self::assertEquals('1 234,56', number_format_locale(1234.56, 2));
+        self::assertSame("1\u{00A0}234", number_format_locale(1234));
+        self::assertSame("1\u{00A0}234,56", number_format_locale(1234.56, 2));
         self::assertEquals('1,234.56', number_format_locale(
             1234.56,
             2,
