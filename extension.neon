@@ -1,0 +1,4 @@
+# Declares the macros of Str and Stringable to PHPStan, for an analysis without Larastan.
+parameters:
+  stubFiles:
+    - stubs/macros.stub

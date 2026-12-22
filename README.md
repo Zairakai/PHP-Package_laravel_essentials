@@ -46,6 +46,18 @@ composer require zairakai/laravel-essentials
 
 No additional configuration is needed: the helpers are available globally after the install.
 
+### PHPStan
+
+With Larastan, PHPStan finds the macros by itself. Without it (in a package, for example), include their declaration:
+
+```neon
+includes:
+  - vendor/zairakai/laravel-essentials/extension.neon
+```
+
+With Larastan and the strict rules, a macro of `Stringable` is reported as `staticMethod.dynamicCall`: Larastan treats every
+macro written as a closure as a static method.
+
 ## Development
 
 See [CONTRIBUTING.md][contributing] for the workflow and the quality standards. `composer install` and `make install-hooks` set the package up.
