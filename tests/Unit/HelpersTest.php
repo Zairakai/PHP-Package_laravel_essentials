@@ -102,6 +102,12 @@ final class HelpersTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_integer_keys_when_replacing_in_keys(): void
+    {
+        self::assertSame([3 => 'a', 7 => 'b'], recursive_array_replace('3', '7', [3 => 'a', 7 => 'b'], true));
+    }
+
+    #[Test]
     #[DataProvider('unsafeFilenames')]
     public function it_makes_a_filename_safe_for_a_path(string $filename, string $expected): void
     {
@@ -147,6 +153,14 @@ final class HelpersTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         generate_random_string(10, 'alpha');
+    }
+
+    #[Test]
+    public function it_refuses_two_keys_that_become_the_same(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        recursive_array_replace('a', 'b', ['nested' => ['a' => 1, 'b' => 2]], true);
     }
 
     /**
