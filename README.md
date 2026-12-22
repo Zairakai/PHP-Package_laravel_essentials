@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://gitlab.com/zairakai/php-packages/laravel-essentials/-/raw/main/assets/banner.png" alt="Laravel Essentials: helper functions and string macros for Laravel" width="720">
+  <img src="https://gitlab.com/zairakai/php-packages/laravel-essentials/-/raw/main/assets/banner.png" width="720" alt="Laravel Essentials: helper functions and string macros for Laravel" style="display: block; width: 100%; max-width: 720px; margin: 0 auto;">
 </p>
 
 # Laravel Essentials
@@ -46,6 +46,18 @@ composer require zairakai/laravel-essentials
 
 No additional configuration is needed: the helpers are available globally after the install.
 
+### PHPStan
+
+With Larastan, PHPStan finds the macros by itself. Without it (in a package, for example), include their declaration:
+
+```neon
+includes:
+  - vendor/zairakai/laravel-essentials/extension.neon
+```
+
+With Larastan and the strict rules, a macro of `Stringable` is reported as `staticMethod.dynamicCall`: Larastan treats every
+macro written as a closure as a static method.
+
 ## Development
 
 See [CONTRIBUTING.md][contributing] for the workflow and the quality standards. `composer install` and `make install-hooks` set the package up.
@@ -64,7 +76,17 @@ The configuration of each tool is in `config/dev-tools/`, one file per setting (
 
 ## Statistics
 
-![Statistics of laravel-essentials][stats-card]
+<details>
+<summary>Show the statistics</summary>
+
+<p style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; max-width: 888px; margin: 0 auto;">
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-essentials.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Statistics of laravel-essentials" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-essentials/activity.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Activity of laravel-essentials" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-essentials/punch-card.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Punch card of laravel-essentials" />
+  <img src="https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/charts/projects/laravel-essentials/releases.svg" width="440" style="width: 100%; max-width: 440px; justify-self: center;" alt="Releases of laravel-essentials" />
+</p>
+
+</details>
 
 ## Getting Help
 
@@ -105,4 +127,3 @@ The configuration of each tool is in `config/dev-tools/`, one file per setting (
 [dev-tools]: https://gitlab.com/zairakai/php-packages/laravel-dev-tools
 [docs]: https://laravel-essentials-cfbccf.gitlab.io
 [docs-badge]: https://img.shields.io/badge/docs-online-blue
-[stats-card]: https://gitlab.com/zairakai/gitlab-profile/-/raw/main/assets/projects/laravel-essentials.svg

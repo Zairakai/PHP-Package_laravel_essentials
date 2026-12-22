@@ -169,3 +169,14 @@ teardown() {
   [ -n "$version" ]
   assert_file_contains "${PROJECT_ROOT}/.gitlab-ci.yml" "ref: ${version}"
 }
+
+# ============================================================================
+# PHPStan declaration of the macros
+# ============================================================================
+
+@test "PHPStan knows every macro once extension.neon is included" {
+  run "${PROJECT_ROOT}/vendor/bin/phpstan" analyse \
+    -c "${PROJECT_ROOT}/tests/Fixtures/PhpStan/phpstan.neon" \
+    --no-progress --memory-limit=1G
+  [ "$status" -eq 0 ]
+}

@@ -20,7 +20,7 @@
 
 # Left out of the archive of the package (git archive)
 #
-# The package ships src/ and composer.json. The development files and the tooling stay in the repository.
+# The package ships src/, stubs/, extension.neon and composer.json. The development files and the tooling stay in the repository.
 
 # Folders
 /assets export-ignore

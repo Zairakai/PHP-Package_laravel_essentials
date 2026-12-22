@@ -17,10 +17,14 @@ is_even(2);                          // true
 is_odd(3);                           // true
 
 // Number formatting
-number_format_locale(1234.56, 2);   // '1 234,56'
+number_format_locale(1234.56, 2);   // '1 234,56' (the space is a no-break one, U+00A0)
 
 // String helper
 generate_random_string(10, 'ALPHA'); // e.g. 'QWERTYUIOP'
+
+// Filesystem helper
+sanitize_filename('été 2026.pdf');   // 'ete2026.pdf'
+sanitize_filename('../etc/passwd');  // 'etcpasswd'
 
 // Validation helpers
 is_valid_email('alice@example.com'); // true
@@ -36,4 +40,10 @@ Str::isEmail('alice@example.com');   // true
 Str::isIp('192.168.1.1');            // true
 Str::isMac('00:1A:2B:3C:4D:5E');     // true
 Str::isBase64('dGVzdA==');           // true
+
+// Stringable macros
+Str::of('alice@example.com')->isEmail(); // true
+Str::of('192.168.1.1')->isIp();          // true
+Str::of('00:1A:2B:3C:4D:5E')->isMac();   // true
+Str::of('dGVzdA==')->isBase64();         // true
 ```
