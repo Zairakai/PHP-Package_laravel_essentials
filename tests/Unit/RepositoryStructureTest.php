@@ -194,7 +194,7 @@ final class RepositoryStructureTest extends TestCase
             ),
         );
         self::assertSame(
-            '8.4.0',
+            '8.4.1',
             $this->setting(
                 $composer,
                 'config',
