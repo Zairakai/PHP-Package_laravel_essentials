@@ -149,6 +149,17 @@ final class HelpersTest extends TestCase
         generate_random_string(10, 'alpha');
     }
 
+    /**
+     * The limits the docblocks name, so that they stay true.
+     */
+    #[Test]
+    public function it_refuses_what_the_validators_say_they_refuse(): void
+    {
+        self::assertFalse(is_valid_email('josé@exemple.fr'));
+        self::assertFalse(is_valid_base64('dGVzdA'));
+        self::assertFalse(is_valid_base64('-_8='));
+    }
+
     #[Test]
     public function it_replaces_in_array_keys_recursively(): void
     {

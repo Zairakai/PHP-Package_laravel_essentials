@@ -17,7 +17,8 @@ declare(strict_types=1);
 if (! function_exists('is_valid_email')) {
     /**
      * Whether the string is a valid email address, by `filter_var()` with `FILTER_VALIDATE_EMAIL`. It does not check that
-     * the domain exists.
+     * the domain exists. An address with international characters (`josé@exemple.fr`) is refused: use the Laravel rule
+     * `email:rfc` to accept it. A valid address can hold characters such as quotes or `<script>`: escape it where it is written.
      *
      * @param string $value The string to test.
      *
@@ -32,6 +33,8 @@ if (! function_exists('is_valid_email')) {
 if (! function_exists('is_valid_ip')) {
     /**
      * Whether the string is a valid IP address, IPv4 or IPv6, by `filter_var()` with `FILTER_VALIDATE_IP`.
+     * Private, loopback and link-local addresses are valid: before a request is sent to an address given by a user, filter
+     * them with `FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`.
      *
      * @param string $value The string to test.
      *
@@ -60,7 +63,8 @@ if (! function_exists('is_valid_mac')) {
 if (! function_exists('is_valid_base64')) {
     /**
      * Whether the string is base64 as it is written by `base64_encode()`: it is decoded in strict mode and encoded again,
-     * and the result must be the string itself. An empty string is not valid.
+     * and the result must be the string itself. An empty string is not valid. Only the standard alphabet with its padding is
+     * accepted: an unpadded string (`dGVzdA`) and the URL-safe alphabet (`-_`) are refused.
      *
      * @param string $value The string to test.
      *
