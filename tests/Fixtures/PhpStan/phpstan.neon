@@ -1,0 +1,7 @@
+includes:
+  - ../../../vendor/zairakai/laravel-dev-tools/config/library.neon
+  - ../../../extension.neon
+
+parameters:
+  paths!:
+    - macros.php

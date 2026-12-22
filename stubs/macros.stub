@@ -1,0 +1,21 @@
+<?php
+
+namespace Illuminate\Support;
+
+// Declares the macros of the package for PHPStan and the editors (see StrMacros).
+
+/**
+ * @method static bool isBase64(string $value)
+ * @method static bool isEmail(string $value)
+ * @method static bool isIp(string $value)
+ * @method static bool isMac(string $value)
+ */
+class Str {}
+
+/**
+ * @method bool isBase64()
+ * @method bool isEmail()
+ * @method bool isIp()
+ * @method bool isMac()
+ */
+class Stringable {}

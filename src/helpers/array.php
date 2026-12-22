@@ -13,6 +13,8 @@ if (! function_exists('recursive_array_replace')) {
      * @param bool                           $inKeys  `true` to replace in the keys instead of the values.
      *
      * @return array<array-key, mixed>|string The string or the array, with the replacements.
+     *
+     * @throws InvalidArgumentException When two keys of an array become the same, so that no value is lost.
      */
     function recursive_array_replace(
         string $find,
@@ -40,6 +42,10 @@ if (! function_exists('recursive_array_replace')) {
                     $key,
                 )
                 : $key;
+
+            if (array_key_exists($newKey, $result)) {
+                throw new InvalidArgumentException("Two keys become \"{$newKey}\" after the replacement.");
+            }
 
             $result[$newKey] = is_array($value) || is_string($value)
                 ? recursive_array_replace(
