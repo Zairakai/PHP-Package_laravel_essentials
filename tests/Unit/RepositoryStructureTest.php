@@ -181,15 +181,21 @@ final class RepositoryStructureTest extends TestCase
         );
 
         self::assertIsArray($composer);
+        // Ignored for the blocking only: an update goes through, and composer audit still lists them
         self::assertSame(
             [
-                'low',
-                'medium',
+                'low'    => [
+                    'on-audit' => false,
+                ],
+                'medium' => [
+                    'on-audit' => false,
+                ],
             ],
             $this->setting(
                 $composer,
                 'config',
-                'audit',
+                'policy',
+                'advisories',
                 'ignore-severity',
             ),
         );
