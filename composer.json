@@ -43,13 +43,13 @@
     "php": "^8.4",
     "illuminate/collections": "^12.0 || ^13.0",
     "illuminate/support": "^12.0 || ^13.0",
-    "laravel/framework": "^12.0 || ^13.49",
+    "laravel/framework": "^12.0 || ^13.50",
     "spatie/laravel-collection-macros": "^7.0 || ^8.1.1"
   },
   "require-dev": {
     "ergebnis/composer-normalize": "^2.59.0",
     "orchestra/testbench": "^10.0 || ^11.5.1",
-    "phpunit/phpunit": "^12.5.51",
+    "phpunit/phpunit": "^12.5.52",
     "zairakai/laravel-dev-tools": "^5.13.0"
   },
   "suggest": {
